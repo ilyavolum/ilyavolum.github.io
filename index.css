@@ -112,16 +112,24 @@ img {
   width: 100%;
   height: auto;
 }
-/* blurred preview (inline background) until the full image is loaded */
-img.blur-up {
+/* blurred preview (inline background) with the full image fading in on top */
+.blur-up {
+  display: block;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  clip-path: inset(0);
-  transition: filter 0.7s ease-out;
 }
-.js img.blur-up:not(.loaded) {
-  object-position: -99999px 0;
-  filter: blur(16px);
+.blur-up img {
+  transition: opacity 1.2s ease-in-out;
+}
+.js .blur-up img:not(.loaded) {
+  opacity: 0;
+}
+.homepage .blur-up {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.project-vertical .blur-up {
+  margin-bottom: 15px;
 }
 a.active {
   color: #0019ff;
@@ -137,6 +145,9 @@ nav h1 {
 }
 .project-vertical img {
   margin-bottom: 15px;
+}
+.project-vertical .blur-up img {
+  margin-bottom: 0;
 }
 .project-horizontal img {
   display: inline-block;
