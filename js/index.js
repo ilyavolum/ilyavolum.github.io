@@ -107,14 +107,24 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 document.addEventListener("DOMContentLoaded", function() {
-  document.querySelectorAll(".video-cover").forEach(function(cover) {
-    cover.addEventListener("click", function() {
-      var iframe = document.createElement("iframe");
-      iframe.allow = "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-      iframe.setAttribute("frameborder", "0");
-      iframe.src = "https://www.youtube.com/embed/" + cover.dataset.video + "?autoplay=1&rel=0&controls=0&playsinline=1";
-      cover.replaceWith(iframe);
+  document.querySelectorAll(".video-wrapper").forEach(function(wrapper) {
+    var video = wrapper.querySelector("video");
+    var button = wrapper.querySelector(".video-play");
+
+    button.addEventListener("click", function() {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    });
+    video.addEventListener("play", function() {
+      wrapper.classList.add("playing");
+      button.setAttribute("aria-label", "Pause video");
+    });
+    video.addEventListener("pause", function() {
+      wrapper.classList.remove("playing");
+      button.setAttribute("aria-label", "Play video");
     });
   });
 });
