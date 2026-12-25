@@ -105,3 +105,16 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 });
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll(".video-cover").forEach(function(cover) {
+    cover.addEventListener("click", function() {
+      var iframe = document.createElement("iframe");
+      iframe.allow = "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.setAttribute("frameborder", "0");
+      iframe.src = "https://www.youtube.com/embed/" + cover.dataset.video + "?autoplay=1&rel=0&controls=0&playsinline=1";
+      cover.replaceWith(iframe);
+    });
+  });
+});
