@@ -110,6 +110,18 @@ h1 {
 img {
   display: block;
   width: 100%;
+  height: auto;
+}
+/* blurred preview (inline background) until the full image is loaded */
+img.blur-up {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  clip-path: inset(0);
+  transition: filter 0.7s ease-out;
+}
+.js img.blur-up:not(.loaded) {
+  object-position: -99999px 0;
+  filter: blur(16px);
 }
 a.active {
   color: #0019ff;

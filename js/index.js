@@ -1,13 +1,25 @@
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", function() {
   var homepage = document.getElementById("homepage");
   var projectHorizontal = document.getElementById("project-horizontal");
   var projectSlider = document.getElementById("project-slider");
-  var imagesHomepage = ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg'];
+  var imagesHomepage = [
+    {src: '1.jpg', width: 2488, height: 3175, blur: 'data:image/jpeg;base64,/9j/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xABlAAACAwEBAAAAAAAAAAAAAAAHBgABAwIFAQEAAAAAAAAAAAAAAAAAAAAAEAACAQMDAwMFAQEAAAAAAAABAhEhAwAxEkFRBAUyImETgXFSFKEzEQEAAAAAAAAAAAAAAAAAAAAA/8AAEQgAGAATAwESAAISAAMSAP/aAAwDAQACEQMRAD8A9bzpb+pVFVZV3QASB+D110Pp0yebCnuiN0EWw3FdoJO2kzUaYALRubXXZG9FpAHp6H/TSBEZyqksI1G0kjn29CK0E0B0jADQXWcBg2346EUIrB1y2gEyhB6AUwAZPM2b1zuw6W7rKAgJS276gzACkHiTNMfecABa3YXwDFq9P02aFV53KBAU1Ab9QNa/OFMa4ADAWO7j/i559ymRPBlZpp9sIj+o4Af/2Q=='},
+    {src: '2.jpg', width: 1350, height: 2000, blur: 'data:image/jpeg;base64,/9j/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xAB+AAEBAAAAAAAAAAAAAAAAAAAEBgEBAQEBAAAAAAAAAAAAAAAABAUDAhAAAQMCAwcFAQEAAAAAAAAAAQIDEQAFBCESBjEycmFRQaHBsdGRYiMRAAEDAwIEAgsBAAAAAAAAAAERAgAEAxIxIQVBcYFh4ZFyobIUE0JR8WIjIv/AABEIABgAEAMBEgACEgADEgD/2gAMAwEAAhEDEQA/ALu6XQ29KCG0ulerIuhvhjuDO+ojalz/AEwg7B0/pR9VXo6Q1bnDLHEDfEu16S/wFq/EH1B70JevCyASFXxSDrdw3vKq3XheOdU2tlLUJ1DS6HPMZwBUXs8ucS6f4T6k1CraMUmH9M8svoLURPuSusq8c2uWh+pPpPlFWb/zstkROa6wlCEa/rCXBBxJQVqUopBAkmQOk0jEcY5T8UCgqblNng4DJFUAgp7YKzz7RN5oeizR8LbgvCOLUiMwJChllPmetKZ3q5fYUjiFQ+ouNc/HZqf5CDU+Jg6jWc2GBjSAuvP8TS3pP//Z'},
+    {src: '3.jpg', width: 1350, height: 1820, blur: 'data:image/jpeg;base64,/9j/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xABdAAADAQEAAAAAAAAAAAAAAAAFAQACBwEBAQEAAAAAAAAAAAAAAAAAAAECEAABBAICAwEBAAAAAAAAAAABAhEAAyExURIEcUEjgREBAAAAAAAAAAAAAAAAAAAAAP/AABEIABgAEgMBEgACEgADEgD/2gAMAwEAAhEDEQA/AO13WipClEaD5IA9Qb5JFx/MpWUOFJOiS2DxrecTIoK1q7pBIYkAkcQJ4VC67b1EByU9A5ASjoMNnJUD8biFAemc/WkAaYO/8lCgSQ3tmjkAUUAP/9k='},
+    {src: '4.jpg', width: 1350, height: 2000, blur: 'data:image/jpeg;base64,/9j/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xABQAAEBAQAAAAAAAAAAAAAAAAABAgcBAQEBAAAAAAAAAAAAAAAAAAABAhABAQEAAAAAAAAAAAAAAAAAAAEREQEAAAAAAAAAAAAAAAAAAAAA/8AAEQgAGAAQAwESAAISAAMSAP/aAAwDAQACEQMRAD8Ax8NCBAAcNAAoAf/Z'},
+    {src: '5.jpg', width: 1080, height: 1600, blur: 'data:image/jpeg;base64,/9j/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xABjAAEBAQAAAAAAAAAAAAAAAAAGAgcBAQEBAQAAAAAAAAAAAAAAAAABAgMQAAEEAAMHBQEAAAAAAAAAAAEDAhEAMQUEIXGBErFRIhNhwUHxIxEBAAAAAAAAAAAAAAAAAAAAAP/AABEIABgAEAMBEgACEgADEgD/2gAMAwEAAhEDEQA/ANKRb/Nk7Dyt6Utr8udmCaLmrKo+mzYGGJkDH3EXoMhco2WOHdp6Ubl+VO0aKirl1lXKIFpDjIEiZAP3xoEK2GEwIA8fiz33Wgq04KfKcMOH5ZSwO+wB/9k='}
+  ];
 
   if (homepage) {
     var img = document.createElement('img');
     var i = Math.floor(Math.random() * (imagesHomepage.length - 0.5));
-    img.setAttribute("src",imagesHomepage[i]);
+    img.className = "blur-up";
+    img.width = imagesHomepage[i].width;
+    img.height = imagesHomepage[i].height;
+    img.style.backgroundImage = "url(" + imagesHomepage[i].blur + ")";
+    img.src = imagesHomepage[i].src;
     homepage.appendChild(img);
   }
 
@@ -126,5 +138,27 @@ document.addEventListener("DOMContentLoaded", function() {
       wrapper.classList.remove("playing");
       button.setAttribute("aria-label", "Play video");
     });
+  });
+});
+
+// show a blurred preview until the full image is ready
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("img.blur-up").forEach(function(img) {
+    function reveal() {
+      img.classList.add("loaded");
+    }
+    function decodeAndReveal() {
+      if (img.decode) {
+        img.decode().then(reveal, reveal);
+      } else {
+        reveal();
+      }
+    }
+    if (img.complete && img.naturalWidth) {
+      decodeAndReveal();
+    } else {
+      img.addEventListener("load", decodeAndReveal);
+      img.addEventListener("error", reveal);
+    }
   });
 });
